@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Transporte DICIS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚌 Sistema de Transporte DICIS</h1>
+            <p>Universidad de Guanajuato</p>
+        </div>
+
+        <div class="role-selector">
+            <button class="role-btn active" onclick="showScreen('pasajero', this)">👤 Pasajero</button>
+            <button class="role-btn" onclick="showScreen('conductor', this)">🚗 Conductor</button>
+            <button class="role-btn" onclick="showScreen('administrador', this)">⚙️ Administrador</button>
+        </div>
+
+        <!-- PANTALLA PASAJERO -->
+        <div id="pasajero" class="screen active">
+            <h2>👤 Registro de Pasajero</h2>
+            
+            <div class="form-group">
+                <label for="nombrePasajero">Nombre:</label>
+                <input type="text" id="nombrePasajero" placeholder="Ingresa tu nombre">
+            </div>
+
+            <div class="form-group">
+                <label for="paradaPasajero">Selecciona tu parada:</label>
+                <select id="paradaPasajero">
+                    <option value="">-- Selecciona una parada --</option>
+                    <option value="Preparatoria Salamanca">Preparatoria Salamanca</option>
+                    <option value="Tienda del Sol">Tienda del Sol</option>
+                    <option value="Puentes Gemelos">Puentes Gemelos</option>
+                    <option value="Calle Sol">Calle Sol</option>
+                    <option value="Aurrera Valle de Santiago">Aurrera Valle de Santiago</option>
+                    <option value="Central de Autobuses Salamanca">Central de Autobuses Salamanca</option>
+                    <option value="Colonia Humanista">Colonia Humanista</option>
+                    <option value="Colonia Las Misiones">Colonia Las Misiones</option>
+                </select>
+            </div>
+
+            <button class="btn" onclick="registrarPasajero()">Registrar mi parada</button>
+            <div id="confirmacionPasajero"></div>
+
+            <div class="info-card">
+                <h3>📊 Estado actual del servicio</h3>
+                <p><strong>Pasajeros esperando:</strong> <span id="totalEsperando">0</span></p>
+                <p><strong>Tu posición en la fila:</strong> <span id="posicionFila">-</span></p>
+                <p><strong>Tiempo estimado:</strong> <span id="tiempoEstimado">Calculando...</span></p>
+            </div>
+        </div>
+
+        <!-- PANTALLA CONDUCTOR -->
+        <div id="conductor" class="screen">
+            <h2>🚗 Panel del Conductor</h2>
+            
+            <div class="form-group">
+                <label for="nombreConductor">Nombre del Conductor:</label>
+                <input type="text" id="nombreConductor" placeholder="Ingresa tu nombre">
+            </div>
+
+            <div class="form-group">
+                <label for="numeroBus">Número de Autobús:</label>
+                <select id="numeroBus">
+                    <option value="Bus 1">Autobús 1</option>
+                    <option value="Bus 2">Autobús 2</option>
+                    <option value="Bus 3">Autobús 3</option>
+                    <option value="Bus 4">Autobús 4</option>
+                    <option value="Bus 5">Autobús 5</option>
+                    <option value="Bus 6">Autobús 6</option>
+                    <option value="Bus 7">Autobús 7</option>
+                    <option value="Bus 8">Autobús 8</option>
+                </select>
+            </div>
+
+            <div class="info-card">
+                <h3>📍 Parada Actual</h3>
+                <p id="paradaActual">Sin asignar</p>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="registrarLlegada()">✅ Registrar Llegada</button>
+                <button class="btn" onclick="registrarSalida()">🚀 Registrar Salida</button>
+            </div>
+
+            <div id="historialConductor"></div>
+        </div>
+
+        <!-- PANTALLA ADMINISTRADOR -->
+        <div id="administrador" class="screen">
+            <h2>⚙️ Panel de Administración</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalPasajerosAdmin">0</h3>
+                    <p>Pasajeros Esperando</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="busesActivos">0</h3>
+                    <p>Autobuses Activos</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="viajesHoy">0</h3>
+                    <p>Viajes Realizados</p>
+                </div>
+            </div>
+
+            <div id="alertasAdmin"></div>
+
+            <div class="parada-list">
+                <h3>📍 Pasajeros por Parada</h3>
+                <div id="listaParadas"></div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 20px;">
+                <button class="btn" onclick="enviarBus(1)">🚌 Enviar 1 Autobús</button>
+                <button class="btn" onclick="enviarBus(2)">🚌🚌 Enviar 2 Autobuses</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="funciones.js"></script>
+</body>
+</html>
